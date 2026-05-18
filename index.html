@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio Master JS - 10 Proyectos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <h1>Reto (tarea) de 10 Proyectos de JavaScript</h1>
+        
+        
+    </header>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <button class="nav-btn" onclick="mostrarProyecto('p1')">01. Contador</button>
+            <button class="nav-btn" onclick="mostrarProyecto('p2')">02. Tareas</button>
+            <button class="nav-btn" onclick="mostrarProyecto('p3')">03. Adivina</button>
+            <button class="nav-btn" onclick="mostrarProyecto('p4')">04. Calculadora</button>
+            <button class="nav-btn" onclick="mostrarProyecto('p5')">05. Colores</button>
+            <button class="nav-btn" onclick="mostrarProyecto('p6')">06. Timer</button>
+            <button class="nav-btn" onclick="mostrarProyecto('p7')">07. Contraseñas</button>
+            <button class="nav-btn" onclick="mostrarProyecto('p8')">08. Temas</button>
+            <button class="nav-btn" onclick="mostrarProyecto('p9')">09. Juego PPT</button>
+            <button class="nav-btn" onclick="mostrarProyecto('p10')">10. Galería</button>
+        </div>
+    </nav>
+
+    <main class="content-area">
+        <!-- Proyecto 1 -->
+        <section id="p1" class="proyecto-section animate-fade">
+            <div class="project-info">
+                <h2> Contador Inteligente</h2>
+                
+            </div>
+            <div class="project-card">
+                <div class="counter-display">
+                    <h3 id="valor-contador">0</h3>
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-add" onclick="cambiarContador(1)">Incrementar (+1)</button>
+                    <button class="btn btn-reset" onclick="reiniciarContador()">Resetear</button>
+                    <button class="btn btn-sub" onclick="cambiarContador(-1)">Decrementar (-1)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proyecto 2 -->
+        <section id="p2" class="proyecto-section animate-fade" style="display:none;">
+            <div class="project-info">
+                <h2> Lista de Tareas </h2>
+            </div>
+            <div class="project-card">
+                <div class="input-area">
+                    <input type="text" id="tarea-input" placeholder="Escribe una tarea pendiente...">
+                    <button class="btn btn-main" onclick="agregarTarea()">Añadir Tarea</button>
+                </div>
+                <ul id="lista-tareas" class="task-list"></ul>
+            </div>
+        </section>
+
+        <!-- Proyecto 3 -->
+        <section id="p3" class="proyecto-section animate-fade" style="display:none;">
+            <div class="project-info">
+                <h2> Adivina el Número Secreto</h2>
+            </div>
+            <div class="project-card">
+                <div class="game-box">
+                    <p>Introduce un número del 1 al 100:</p>
+                    <input type="number" id="input-adivina" class="main-input">
+                    <button class="btn btn-main" onclick="comprobarAdivinanza()">Probar Suerte</button>
+                    <div class="feedback-area">
+                        <p id="mensaje-adivina" class="msg-text"></p>
+                        <p>Intentos acumulados: <span id="intentos-adivina">0</span></p>
+                    </div>
+                    <button class="btn btn-alt" onclick="resetAdivina()">Nueva Partida</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proyecto 4 -->
+        <section id="p4" class="proyecto-section animate-fade" style="display:none;">
+            <div class="project-info">
+                <h2> Calculadora (simple) </h2>
+            </div>
+            <div class="project-card">
+                <div class="calc-container">
+                    <input type="text" id="pantalla" class="calc-screen" readonly>
+                    <div class="calc-grid">
+                        <button class="btn btn-danger" onclick="limpiarPantalla()">C</button>
+                        <button class="btn btn-op" onclick="insertar('/')">÷</button>
+                        <button class="btn btn-op" onclick="insertar('*')">×</button>
+                        <button class="btn btn-op" onclick="insertar('-')">-</button>
+                        <button class="btn" onclick="insertar('7')">7</button>
+                        <button class="btn" onclick="insertar('8')">8</button>
+                        <button class="btn" onclick="insertar('9')">9</button>
+                        <button class="btn btn-op" onclick="insertar('+')">+</button>
+                        <button class="btn" onclick="insertar('4')">4</button>
+                        <button class="btn" onclick="insertar('5')">5</button>
+                        <button class="btn" onclick="insertar('6')">6</button>
+                        <button class="btn btn-success" onclick="calcular()">=</button>
+                        <button class="btn" onclick="insertar('1')">1</button>
+                        <button class="btn" onclick="insertar('2')">2</button>
+                        <button class="btn" onclick="insertar('3')">3</button>
+                        <button class="btn" onclick="insertar('0')">0</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proyecto 5 -->
+        <section id="p5" class="proyecto-section animate-fade" style="display:none;">
+            <div class="project-info">
+                <h2> Generador de Colores Aleatorios</h2>
+                
+            </div>
+            <div class="project-card" id="caja-color">
+                <h3 id="hex-color" class="hex-text">#FFFFFF</h3>
+                <div class="button-group">
+                    <button class="btn btn-main" onclick="cambiarColor()">Nuevo Color</button>
+                    <button class="btn btn-copy" onclick="copiarColor()">Copiar HEX</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proyecto 6 -->
+        <section id="p6" class="proyecto-section animate-fade" style="display:none;">
+            <div class="project-info">
+                <h2> Temporizador Regresivo</h2>
+            </div>
+            <div class="project-card">
+                <div class="timer-inputs">
+                    <input type="number" id="minutos" placeholder="Min" class="small-input">
+                    <input type="number" id="segundos" placeholder="Seg" class="small-input">
+                </div>
+                <h3 id="display-timer" class="timer-text">00:00</h3>
+                <div class="button-group">
+                    <button class="btn btn-success" onclick="iniciarTimer()">Iniciar</button>
+                    <button class="btn btn-danger" onclick="pausarTimer()">Pausar</button>
+                    <button class="btn btn-alt" onclick="resetTimer()">Reiniciar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proyecto 7 -->
+        <section id="p7" class="proyecto-section animate-fade" style="display:none;">
+            <div class="project-info">
+                <h2> Generador de Contraseñas Seguras</h2>
+                
+            </div>
+            <div class="project-card">
+                <input type="text" id="pass-resultado" class="main-input" readonly>
+                <div class="pass-settings">
+                    <label>Longitud: <input type="number" id="pass-longitud" value="12" min="6" max="20"></label>
+                    <div class="checks">
+                        <label><input type="checkbox" id="pass-mayus" checked> Mayúsculas</label>
+                        <label><input type="checkbox" id="pass-nums" checked> Números</label>
+                        <label><input type="checkbox" id="pass-syms"> Símbolos</label>
+                    </div>
+                </div>
+                <button class="btn btn-main" onclick="generarPassword()">Generar Password</button>
+                <button class="btn btn-copy" onclick="copiarPassword()">Copiar</button>
+            </div>
+        </section>
+
+        <!-- Proyecto 8 -->
+        <section id="p8" class="proyecto-section animate-fade" style="display:none;">
+            <div class="project-info">
+                <h2> Dark Mode / Light Mode</h2>
+            </div>
+            <div class="project-card">
+                <div class="theme-box">
+                    <h3>Personalización de Interfaz</h3>
+                    <p>Haz clic abajo para alternar la apariencia del sitio.</p>
+                    <button class="btn btn-dark" onclick="toggleTema()">Alternar Tema</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proyecto 9 -->
+        <section id="p9" class="proyecto-section animate-fade" style="display:none;">
+            <div class="project-info">
+                <h2> Piedra, Papel o Tijera</h2>
+                
+            </div>
+            <div class="project-card">
+                <div class="ppt-buttons">
+                    <button class="btn-ppt" onclick="jugarPPT('piedra')">🪨</button>
+                    <button class="btn-ppt" onclick="jugarPPT('papel')">📄</button>
+                    <button class="btn-ppt" onclick="jugarPPT('tijera')">✂️</button>
+                </div>
+                <div class="score-board">
+                    <p id="resultado-ppt">¡Que comience el duelo!</p>
+                    <div class="points">
+                        <span>Usuario: <strong id="puntos-user">0</strong></span>
+                        <span>PC: <strong id="puntos-pc">0</strong></span>
+                    </div>
+                </div>
+                <button class="btn btn-danger" onclick="resetPPT()">Reiniciar Marcador</button>
+            </div>
+        </section>
+
+        <!-- Proyecto 10 -->
+        <section id="p10" class="proyecto-section animate-fade" style="display:none;">
+            <div class="project-info">
+                <h2> Galería </h2>
+                
+            </div>
+            <div class="project-card">
+                <input type="text" id="busqueda-galeria" class="main-input" placeholder="Buscar por palabra clave..." onkeyup="filtrarGaleria()">
+                <div class="filter-btns">
+                    <button class="btn-tag" onclick="filtrarCategoria('todas')">Todas</button>
+                    <button class="btn-tag" onclick="filtrarCategoria('animales')">Animales</button>
+                    <button class="btn-tag" onclick="filtrarCategoria('tecnologia')">Tecnología</button>
+                    <button class="btn-tag" onclick="filtrarCategoria('naturaleza')">Naturaleza</button>
+                </div>
+                <div id="galeria-grid" class="image-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <div id="modal" class="modal-overlay" onclick="cerrarModal()">
+        <div class="modal-content">
+            <img id="img-modal" src="" alt="Vista Previa">
+            <p>Haz clic afuera para cerrar</p>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        
+        <p><a href="https://github.com/Pansalao08?tab=repositories" target="_blank">Visita mi Repositorio en GitHub</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+    

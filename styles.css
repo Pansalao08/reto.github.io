@@ -1,0 +1,206 @@
+/* VARIABLES GLOBALES */
+:root {
+    --primary-color: #c47373;
+    --success-color: #2ecc71;
+    --danger-color: #e74c3c;
+    --dark-bg: #7a2332;
+    --light-bg: #f7ddd6;
+    --white: #ffffff;
+    --transition: all 0.3s ease;
+}
+
+/* RESET GENERAL */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background-color: var(--light-bg);
+    color: #333;
+    line-height: 1.6;
+    transition: var(--transition);
+}
+
+/* MODO OSCURO */
+body.dark-mode {
+    background-color: #121212;
+    color: #f7ddd6;
+}
+
+body.dark-mode .project-card {
+    background-color: #1e1e1e;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+body.dark-mode .navbar {
+    background-color: #000;
+}
+
+/* HEADER */
+.main-header {
+    background: linear-gradient(135deg, var(--dark-bg), var(--primary-color));
+    color: #f7ddd6;
+    text-align: center;
+    padding: 3rem 1rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    margin-top: 10px;
+    opacity: 0.9;
+}
+
+/* NAVEGACIÓN */
+.navbar {
+    background-color: var(--dark-bg);
+    padding: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.nav-btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.nav-btn:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* CONTENIDO PRINCIPAL */
+.content-area {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.project-info {
+    margin-bottom: 25px;
+    border-left: 5px solid var(--primary-color);
+    padding-left: 20px;
+}
+
+.project-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+/* BOTONES Y ELEMENTOS */
+.btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 5px;
+    transition: var(--transition);
+}
+
+.btn-main { background-color: var(--primary-color); color: white; }
+.btn-success { background-color: var(--success-color); color: white; }
+.btn-danger { background-color: var(--danger-color); color: white; }
+.btn-reset { background-color: #95a5a6; color: white; }
+
+.btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.1);
+}
+
+/* CALCULADORA MEJORADA */
+.calc-container {
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.calc-screen {
+    width: 100%;
+    padding: 20px;
+    font-size: 1.5rem;
+    text-align: right;
+    margin-bottom: 10px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+}
+
+.calc-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+/* GALERIA */
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.image-grid img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* MODAL */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.9);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content img {
+    max-width: 80vw;
+    max-height: 80vh;
+    border: 5px solid white;
+}
+
+/* ANIMACIONES */
+.animate-fade {
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* FOOTER */
+.main-footer {
+    text-align: center;
+    padding: 40px;
+    background: var(--dark-bg);
+    color: white;
+    margin-top: 60px;
+}
+
+.main-footer a { color: var(--primary-color); text-decoration: none; }
